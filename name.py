@@ -31,15 +31,15 @@ THEMES = {  # level 0-4 as a graph
     "dark": ["#161b22", "#0e4429", "#006d32", "#26a641", "#39d353"],
     "light": ["#ebedf0", "#9be9a8", "#40c463", "#30a14e", "#216e39"],
 }
-SKY = ["#7c5cff", "#c354e8", "#ff4f8b", "#ff6a3d", "#ffb52e", "#5fd6a0", "#2fc4e0", "#5b8cff"]  # the year, January side to December side
+FIRE = ["#8f1d1d", "#c4301f", "#ee5226", "#ff7a33", "#ffa03a", "#ffc65a"]  # one colour family, January side to December side
 
 
 def colour(when, level, theme):
-    """A square's colour inside the name: the hue is the time of year, busier days are stronger."""
+    """A square's colour inside the name: embers in January, bright flame by December, and busier days glow."""
     rgb = lambda h: [int(h[k:k + 2], 16) for k in (1, 3, 5)]
-    at = when * (len(SKY) - 1)
-    k = min(int(at), len(SKY) - 2)
-    base = [p + (q - p) * (at - k) for p, q in zip(rgb(SKY[k]), rgb(SKY[k + 1]))]
+    at = when * (len(FIRE) - 1)
+    k = min(int(at), len(FIRE) - 2)
+    base = [p + (q - p) * (at - k) for p, q in zip(rgb(FIRE[k]), rgb(FIRE[k + 1]))]
     if theme == "dark":  # quiet days sink towards the page, the busiest ones glow
         towards, share = ((13, 17, 23), .62) if level == 0 else ((13, 17, 23), .2) if level == 1 else ((255, 255, 255), (0, 0, 0, .18, .42)[level])
     else:
